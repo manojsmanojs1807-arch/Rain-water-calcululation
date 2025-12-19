@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Rainwater Harvesting Calculator</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e8f5ff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .box {
+            background: white;
+            padding: 25px;
+            border-radius: 10px;
+            width: 320px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.2);
+        }
+        h2 {
+            text-align: center;
+            color: #0077b6;
+        }
+        input {
+            width: 100%;
+            padding: 8px;
+            margin: 8px 0;
+        }
+        button {
+            width: 100%;
+            padding: 10px;
+            background: #0077b6;
+            color: white;
+            border: none;
+            font-size: 16px;
+            cursor: pointer;
+            border-radius: 5px;
+        }
+        button:hover {
+            background: #005f8f;
+        }
+        .result {
+            margin-top: 15px;
+            font-weight: bold;
+            color: green;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2>Rainwater Calculator</h2>
+
+    <label>Roof Area (m²)</label>
+    <input type="number" id="roof" placeholder="Example: 100">
+
+    <label>Rainfall (mm)</label>
+    <input type="number" id="rain" placeholder="Example: 800">
+
+    <button onclick="calculate()">Calculate</button>
+
+    <div class="result" id="output"></div>
+</div>
+
+<script>
+function calculate() {
+    let roofArea = document.getElementById("roof").value;
+    let rainfall = document.getElementById("rain").value;
+    let efficiency = 0.85;
+    let tankerCapacity = 6000;
+
+    if (roofArea === "" || rainfall === "") {
+        document.getElementById("output").innerHTML =
+            "⚠️ Please enter all values";
+        return;
+    }
+
+    let water = roofArea * rainfall * efficiency;
+    let tankers = water / tankerCapacity;
+
+    document.getElementById("output").innerHTML =
+        "💧 Water Collected: " + water.toFixed(0) + " liters<br>" +
+        "🕳 Tankers Saved: " + tankers.toFixed(1);
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,79 @@
+import math
+
+def volume_time_method():
+    print("\n--- Volume & Time Method ---")
+    volume_liters = float(input("Enter tanker volume (liters): "))
+    time_minutes = float(input("Enter time to empty (minutes): "))
+
+    volume_m3 = volume_liters / 1000
+    time_seconds = time_minutes * 60
+
+    flow_m3_s = volume_m3 / time_seconds
+    flow_lps = flow_m3_s * 1000
+
+    print("\nRESULTS:")
+    print(f"Flow rate = {flow_m3_s:.4f} m³/s")
+    print(f"Flow rate = {flow_lps:.2f} liters/second")
+    print(f"Flow rate = {flow_lps * 60:.2f} liters/minute")
+
+
+def gravity_flow_method():
+    print("\n--- Gravity Flow (Torricelli’s Law) ---")
+    diameter_mm = float(input("Enter outlet pipe diameter (mm): "))
+    water_height = float(input("Enter water height above outlet (m): "))
+
+    g = 9.81
+    diameter_m = diameter_mm / 1000
+    area = math.pi * diameter_m**2 / 4
+    velocity = math.sqrt(2 * g * water_height)
+
+    flow_m3_s = area * velocity
+    flow_lps = flow_m3_s * 1000
+
+    print("\nRESULTS:")
+    print(f"Velocity = {velocity:.2f} m/s")
+    print(f"Flow rate = {flow_m3_s:.4f} m³/s")
+    print(f"Flow rate = {flow_lps:.2f} liters/second")
+    print(f"Flow rate = {flow_lps * 60:.2f} liters/minute")
+
+
+def pump_flow_method():
+    print("\n--- Pump Based Flow ---")
+    pump_capacity_lpm = float(input("Enter pump capacity (liters/min): "))
+
+    flow_lps = pump_capacity_lpm / 60
+    flow_m3_s = flow_lps / 1000
+
+    print("\nRESULTS:")
+    print(f"Flow rate = {flow_m3_s:.4f} m³/s")
+    print(f"Flow rate = {flow_lps:.2f} liters/second")
+    print(f"Flow rate = {pump_capacity_lpm:.2f} liters/minute")
+
+
+def main():
+    while True:
+        print("\n==============================")
+        print(" WATER TANKER OUTFLOW CALCULATOR ")
+        print("==============================")
+        print("1. Volume & Time Method")
+        print("2. Gravity Flow Method")
+        print("3. Pump Flow Method")
+        print("4. Exit")
+
+        choice = input("Choose an option (1-4): ")
+
+        if choice == "1":
+            volume_time_method()
+        elif choice == "2":
+            gravity_flow_method()
+        elif choice == "3":
+            pump_flow_method()
+        elif choice == "4":
+            print("\nThank you! Program ended.")
+            break
+        else:
+            print("\nInvalid choice! Please select 1–4.")
+
+
+# Run program
+main()
